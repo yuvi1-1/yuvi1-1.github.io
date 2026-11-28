@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yuvraj Pegu — Portfolio</title>
+<meta name="description" content="Yuvraj Pegu builds products and sells them: Afterimage, a GPU music visualizer with a paid Pro tier; a cinematic Devil May Cry fan microsite; and live visuals as Echoes in Light.">
+<meta name="theme-color" content="#0a0908">
+<meta property="og:title" content="Yuvraj Pegu — Portfolio">
+<meta property="og:description" content="Engineer who ships the whole thing: product, payments, front-end and live visuals.">
+<meta property="og:image" content="assets/afterimage/02-preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0908'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23f2b544' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0a0908; --bg-2:#110f0d; --surface:#16130f; --surface-2:#1d1914;
+  --line:rgba(255,236,210,.09); --line-2:rgba(255,236,210,.16);
+  --text:#f4efe7; --muted:#a69f94; --faint:#6f695f;
+  --amber:#f2b544; --red:#e0233f; --violet:#b69cff;
+  --accent:var(--amber);
+  --serif:"Instrument Serif", ui-serif, Georgia, serif;
+  --sans:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter:clamp(16px, 4vw, 56px);
+  --max:1240px;
+  --radius:14px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--amber);color:#1a1205}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:400}
+em.serif, .serif em{font-style:italic}
+
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s var(--ease), border-color .4s}
+.nav.scrolled{background:rgba(10,9,8,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em}
+.brand i{width:18px;height:18px;border-radius:50%;border:4px solid var(--amber);display:block;box-shadow:0 0 18px rgba(242,181,68,.55)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:8px 12px;border-radius:999px;font-size:14px;color:var(--muted);transition:color .2s, background .2s}
+.nav ul a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav ul a.cta{color:#1a1205;background:var(--amber);font-weight:500}
+.nav ul a.cta:hover{background:#ffc75e;color:#1a1205}
+@media (max-width:640px){.nav ul li.hide-sm{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 0;overflow:hidden;isolation:isolate}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg, rgba(10,9,8,.78) 0%, rgba(10,9,8,.35) 42%, rgba(10,9,8,0) 70%),
+             linear-gradient(to bottom, rgba(10,9,8,.35) 0%, rgba(10,9,8,0) 22%, rgba(10,9,8,0) 62%, var(--bg) 100%)}
+.hero-fallback #gl{display:none}
+.hero-fallback{background:radial-gradient(60% 60% at 70% 30%, rgba(242,181,68,.25), transparent 70%), radial-gradient(50% 50% at 20% 70%, rgba(182,156,255,.18), transparent 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--muted)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#5ee08a;box-shadow:0 0 0 4px rgba(94,224,138,.15)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px, 14.5vw, 216px);line-height:.86;letter-spacing:-.035em;margin:22px 0 0}
+.hero h1 .l2{display:block;padding-left:clamp(0px, 9vw, 150px)}
+.hero h1 .l2 em{color:var(--amber)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-top:clamp(28px,4vw,48px);padding-bottom:clamp(32px,5vw,56px)}
+.hero .lede{font-size:clamp(20px,2.1vw,27px);line-height:1.35;letter-spacing:-.015em;margin:0;max-width:30ch}
+.hero .lede b{font-weight:500}
+.hero .sub{color:var(--muted);margin:0;max-width:44ch;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid var(--line-2);background:rgba(255,255,255,.03);transition:transform .25s var(--ease), background .2s, border-color .2s}
+.btn:hover{background:rgba(255,255,255,.07);border-color:rgba(255,236,210,.28)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--text);color:#0a0908;border-color:transparent}
+.btn.primary:hover{background:#fff}
+.btn svg{width:16px;height:16px}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr;gap:18px}}
+
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:rgba(10,9,8,.6)}
+.ticker-track{display:inline-flex;gap:0;padding:14px 0;animation:tick 48s linear infinite}
+.ticker span{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 22px;display:inline-flex;align-items:center;gap:22px}
+.ticker span::after{content:"✦";color:var(--amber);font-size:10px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
+
+/* ---------- index ---------- */
+section{position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(72px,10vw,128px) 0 28px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,76px);line-height:.95;letter-spacing:-.025em;margin:0}
+.index{list-style:none;margin:0;padding:0}
+.index a{display:grid;grid-template-columns:64px 1fr auto 28px;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
+.index a:hover{padding-left:12px}
+.index .n{font-family:var(--mono);font-size:13px;color:var(--faint)}
+.index .t{font-size:clamp(22px,2.8vw,34px);letter-spacing:-.02em;line-height:1.1}
+.index .t small{display:block;font-size:15px;letter-spacing:0;color:var(--muted);margin-top:6px}
+.index .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.index .arr{transition:transform .35s var(--ease), color .2s;color:var(--faint)}
+.index a:hover .arr{transform:translate(4px,-4px);color:var(--text)}
+.index a[data-c="amber"]:hover .n{color:var(--amber)}
+.index a[data-c="red"]:hover .n{color:var(--red)}
+.index a[data-c="violet"]:hover .n{color:var(--violet)}
+@media (max-width:820px){.index a{grid-template-columns:40px 1fr 20px}.index .tags{display:none}}
+
+/* ---------- case studies ---------- */
+.case{padding:clamp(80px,11vw,150px) 0 0}
+.case[data-c="red"]{--accent:var(--red)}
+.case[data-c="violet"]{--accent:var(--violet)}
+.case-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:end}
+.case .kicker{display:flex;align-items:center;gap:12px;color:var(--accent)}
+.case .kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.case h3{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.88;letter-spacing:-.035em;margin:18px 0 0}
+.case h3 em{color:var(--accent)}
+.case .pitch{font-size:clamp(19px,1.8vw,23px);line-height:1.4;letter-spacing:-.012em;margin:0 0 14px}
+.case .pitch + p{color:var(--muted);margin:0}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(32px,4vw,48px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{padding:16px 18px 18px 0}
+.meta div + div{padding-left:18px;border-left:1px solid var(--line)}
+.meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.meta dd{margin:0;font-size:14.5px;line-height:1.45}
+.meta dd a{border-bottom:1px solid var(--line-2);transition:border-color .2s, color .2s}
+.meta dd a:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:900px){.case-top{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.meta div:nth-child(3){padding-left:0;border-left:0}.meta div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links .btn{height:38px;font-size:14px;padding:0 14px}
+
+/* stepper (Afterimage) */
+.stepper{margin-top:clamp(36px,5vw,56px)}
+.stage{position:relative;border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/10;box-shadow:0 40px 120px -40px rgba(242,181,68,.25), 0 0 0 1px rgba(0,0,0,.6)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity .7s var(--ease), transform 1.2s var(--ease);cursor:zoom-in}
+.stage img.on{opacity:1;transform:none}
+.stage .badge{position:absolute;left:16px;bottom:16px;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;background:rgba(10,9,8,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:999px;padding:6px 10px;color:var(--muted);pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.step{all:unset;cursor:pointer;position:relative;padding:20px 20px 4px 0;display:block}
+.step + .step{padding-left:20px}
+.step .bar{position:absolute;top:-1px;left:0;right:0;height:2px;background:transparent;overflow:hidden}
+.step + .step .bar{left:20px}
+.step .bar i{display:block;height:100%;width:0;background:var(--accent)}
+.step.on .bar i{width:100%}
+.step.on.playing .bar i{width:0;animation:fill var(--dur,6s) linear forwards}
+@keyframes fill{to{width:100%}}
+.step .sn{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;color:var(--faint);transition:color .3s}
+.step .st{display:block;font-size:18px;font-weight:500;letter-spacing:-.01em;margin:6px 0 6px;color:var(--muted);transition:color .3s}
+.step .sd{font-size:14px;line-height:1.5;color:var(--faint);transition:color .3s}
+.step.on .sn{color:var(--accent)}
+.step.on .st{color:var(--text)}
+.step.on .sd{color:var(--muted)}
+.step:hover .st{color:var(--text)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){padding-left:0}.step:nth-child(3) .bar{left:0}.step:nth-child(n+3){margin-top:8px}}
+@media (max-width:520px){.step .sd{font-size:13px}.step{padding-right:10px}.step + .step{padding-left:10px}.step + .step .bar{left:10px}.step:nth-child(3){padding-left:0}}
+
+.flow{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:280px 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.flow h4,.sub-h{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1;letter-spacing:-.02em;margin:0 0 10px}
+.flow p{color:var(--muted);margin:0;font-size:15px}
+.pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:p}
+.pipe li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px;font-size:14px;line-height:1.4;counter-increment:p}
+.pipe li::before{content:counter(p,decimal-leading-zero);display:block;font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:10px}
+.pipe li b{display:block;font-weight:500;margin-bottom:4px}
+.pipe li span{color:var(--muted);font-size:13px}
+.pipe code{font-family:var(--mono);font-size:12px;color:var(--text);background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
+@media (max-width:1000px){.flow{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}.pipe li:last-child{grid-column:1/-1}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.stats div{padding:22px 20px 0 0}
+.stats div + div{padding-left:20px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em}
+.stats span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){padding-left:0;border-left:0}.stats div:nth-child(n+3){margin-top:22px}}
+
+/* bento (DMC) */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 14px;margin-top:clamp(36px,5vw,56px)}
+.shot{position:relative;margin:0;cursor:zoom-in;min-width:0}
+.shot .frame{position:relative;border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid var(--line)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.shot:hover img{transform:scale(1.03)}
+.shot figcaption{padding:14px 2px 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:62ch}
+.shot figcaption b{display:inline;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:10px;font-weight:500}
+.b1{grid-column:span 12}.b1 .frame{aspect-ratio:16/8}
+.b2,.b3{grid-column:span 6}.b2 .frame,.b3 .frame{aspect-ratio:16/10}
+.b4{grid-column:span 12}.b4 .frame{aspect-ratio:16/7}
+.b1 img{object-position:50% 40%}
+.b4 img{object-position:50% 40%}
+@media (max-width:700px){.b2,.b3{grid-column:span 12}.b1 .frame,.b4 .frame{aspect-ratio:16/10}}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.note b{display:block;font-weight:500;margin-bottom:6px}
+.note p{margin:0;color:var(--muted);font-size:14.5px}
+@media (max-width:820px){.notes{grid-template-columns:1fr}}
+.fineprint{font-size:12.5px;color:var(--faint);margin-top:16px}
+
+/* reels (VJ) */
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(36px,5vw,56px)}
+.reel{margin:0}
+.reel .phone{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line-2);box-shadow:0 30px 80px -30px rgba(182,156,255,.35)}
+.reel video,.reel .phone>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .play{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px}
+.reel .play span{width:36px;height:36px;border-radius:50%;background:rgba(10,9,8,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line-2);display:grid;place-items:center;opacity:.85;transition:opacity .2s, transform .2s}
+.reel .play:hover span{opacity:1;transform:scale(1.06)}
+.reel .play svg{width:14px;height:14px}
+.reel .play .i-pause{display:none}
+.reel.is-playing .play .i-play{display:none}
+.reel.is-playing .play .i-pause{display:block}
+.reel figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--muted)}
+.reel figcaption b{display:block;color:var(--text);font-weight:500}
+.reel:nth-child(even){transform:translateY(36px)}
+@media (max-width:900px){.reels{grid-template-columns:1fr 1fr}.reel:nth-child(even){transform:translateY(28px)}}
+.rig{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(80px,9vw,120px)}
+.rig .shot .frame{aspect-ratio:16/10}
+.rig ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.rig li{display:grid;grid-template-columns:28px 1fr;gap:10px;color:var(--muted);font-size:15px}
+.rig li::before{content:"→";color:var(--accent);font-family:var(--mono)}
+.rig li b{color:var(--text);font-weight:500}
+@media (max-width:900px){.rig{grid-template-columns:1fr}}
+
+/* also */
+.also{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:32px}
+.card{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s, transform .35s var(--ease), background .25s}
+a.card:hover{border-color:var(--line-2);background:var(--surface-2);transform:translateY(-3px)}
+.card.wide{grid-column:span 3}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h4{margin:0;font-size:19px;font-weight:500;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.card .chip{font-size:10.5px}
+.price{display:flex;gap:8px;flex-wrap:wrap}
+.price span{font-size:13px;border:1px solid rgba(242,181,68,.35);color:var(--amber);border-radius:8px;padding:4px 8px}
+@media (max-width:1000px){.card,.card.wide{grid-column:span 3}}
+@media (max-width:640px){.card,.card.wide{grid-column:span 6}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);padding-top:40px}
+.about .big{font-size:clamp(22px,2.4vw,30px);line-height:1.35;letter-spacing:-.015em;margin:0}
+.about .big em{font-family:var(--serif);font-size:1.12em;color:var(--amber)}
+.about p.muted{margin:20px 0 0}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl .when{font-family:var(--mono);font-size:12px;color:var(--faint);padding-top:3px}
+.tl b{font-weight:500}
+.tl span{display:block;color:var(--muted);font-size:14px}
+.skills{margin-top:32px;display:grid;gap:14px}
+.skills div{display:grid;grid-template-columns:120px 1fr;gap:16px}
+.skills dt{font-family:var(--mono);font-size:12px;color:var(--faint);padding-top:5px;text-transform:uppercase;letter-spacing:.06em}
+.skills dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+@media (max-width:480px){.tl li,.skills div{grid-template-columns:1fr;gap:4px}}
+
+/* contact */
+.contact{padding:clamp(100px,14vw,180px) 0 40px;text-align:left;overflow:hidden}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,190px);line-height:.86;letter-spacing:-.04em;margin:0}
+.contact h2 em{color:var(--amber)}
+.mail{display:inline-flex;align-items:center;gap:14px;margin-top:32px;font-size:clamp(20px,3vw,34px);letter-spacing:-.02em;border-bottom:1px solid var(--line-2);padding-bottom:6px;transition:border-color .25s, gap .35s var(--ease);word-break:break-all}
+.mail:hover{border-color:var(--amber);gap:20px}
+.mail svg{flex:none;width:.8em;height:.8em}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--faint);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.reel.rv.in:nth-child(even){transform:translateY(36px)}
+@media (max-width:900px){.reel.rv.in:nth-child(even){transform:translateY(28px)}}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(5,4,4,.94);display:none;align-items:center;justify-content:center;padding:56px var(--gutter)}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 120px rgba(0,0,0,.7)}
+.lb .x,.lb .pv,.lb .nx{all:unset;cursor:pointer;position:absolute;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line-2)}
+.lb .x:hover,.lb .pv:hover,.lb .nx:hover{background:rgba(255,255,255,.14)}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%;margin-top:-22px}.lb .nx{right:14px;top:50%;margin-top:-22px}
+.lb svg{width:18px;height:18px}
+.lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--muted);font-size:14px;padding:0 70px}
+@media (max-width:640px){.lb .pv,.lb .nx{top:auto;bottom:10px;margin:0}.lb .cap{bottom:66px;padding:0 16px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Yuvraj Pegu, back to top"><i></i>Yuvraj Pegu</a>
+    <ul>
+      <li class="hide-sm"><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a href="https://github.com/yuvi1-1" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow mono"><span class="dot"></span>Final-year CSE · NIT Delhi · Class of 2027</span>
+    <h1>Yuvraj<span class="l2">Pegu<em>.</em></span></h1>
+    <div class="hero-grid">
+      <p class="lede">I build products, <em class="serif">and then I sell them.</em> <span class="muted">Front-end to payments to the pitch.</span></p>
+      <div>
+        <p class="sub">A GPU music visualizer with a paid Pro tier. A cinematic React microsite. Live visuals for clubs as Echoes in Light. Backend, cloud and AI by training; product and sales by habit.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See the work
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+          <a class="btn" href="mailto:yuvipegu11@gmail.com">Email me
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>26 real-time GPU scenes</span><span>Razorpay checkout</span><span>Ed25519 offline licences</span><span>React 19 · Framer Motion</span><span>TouchDesigner</span><span>Projection mapping</span><span>AWS EKS · Terraform · Argo CD</span><span>RAG · Llama 3.2 · FAISS</span><span>Electron · macOS · Windows · Linux</span>
+      <span>26 real-time GPU scenes</span><span>Razorpay checkout</span><span>Ed25519 offline licences</span><span>React 19 · Framer Motion</span><span>TouchDesigner</span><span>Projection mapping</span><span>AWS EKS · Terraform · Argo CD</span><span>RAG · Llama 3.2 · FAISS</span><span>Electron · macOS · Windows · Linux</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head"><h2>Selected work</h2><span class="mono muted">03 projects · 2026</span></div>
+    <ol class="index">
+      <li><a href="#afterimage" data-c="amber"><span class="n">01</span><span class="t">Afterimage<small>Designing the upgrade to a paid Pro tier</small></span><span class="tags"><span class="chip">Product</span><span class="chip">WebGL2</span><span class="chip">Payments</span></span><span class="arr">↗</span></a></li>
+      <li><a href="#dmc" data-c="red"><span class="n">02</span><span class="t">Devil May Cry 5 — Experience<small>A cinematic, scroll-driven fan microsite</small></span><span class="tags"><span class="chip">React 19</span><span class="chip">Motion</span><span class="chip">Game UI</span></span><span class="arr">↗</span></a></li>
+      <li><a href="#vj" data-c="violet"><span class="n">03</span><span class="t">Echoes in Light<small>Live visuals and projection mapping</small></span><span class="tags"><span class="chip">TouchDesigner</span><span class="chip">VJ</span><span class="chip">Sales</span></span><span class="arr">↗</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 01 AFTERIMAGE ============ -->
+<section class="case" id="afterimage" data-c="amber">
+  <div class="wrap">
+    <div class="case-top rv">
+      <div>
+        <span class="kicker mono">01 — Product owner · solo build</span>
+        <h3>After<em>image</em></h3>
+      </div>
+      <div>
+        <p class="pitch">An audio-reactive music visualizer for the web and desktop, with a paid Pro licence I designed, priced and shipped.</p>
+        <p>Fourteen scenes are free. Twelve are Pro. The interesting problem was the upgrade: let people feel Pro before asking for money, and ask at the moment they want it, not at the front door.</p>
+      </div>
+    </div>
+    <dl class="meta rv">
+      <div><dt>Role</dt><dd>Product, design, engineering, pricing</dd></div>
+      <div><dt>Stack</dt><dd>TypeScript, React, WebGL2 / GLSL, Electron</dd></div>
+      <div><dt>Payments</dt><dd>Razorpay, Netlify functions, Ed25519 keys</dd></div>
+      <div><dt>Links</dt><dd><a href="https://yuvi1-1.github.io/afterimage/" target="_blank" rel="noopener">Open the app ↗</a><br><a href="https://github.com/yuvi1-1/afterimage" target="_blank" rel="noopener">Source on GitHub ↗</a></dd></div>
+    </dl>
+
+    <div class="stepper rv" id="stepper">
+      <div class="stage" id="stage">
+        <img class="on" src="assets/afterimage/01-scenes.jpg" alt="Afterimage scene browser with Pro scenes marked by amber PRO badges alongside free scenes" data-cap="Step 1 · Pro scenes sit in the same grid, marked, never hidden.">
+        <img src="assets/afterimage/02-preview.jpg" alt="The Relic fractal scene running with a 'Previewing · 16s' countdown and an Unlock button in the corner" loading="lazy" data-cap="Step 2 · A 20-second preview runs on your own music, with a countdown.">
+        <img src="assets/afterimage/03-export-gate.jpg" alt="The Make a video sheet with 1080p available and 1440p and 4K labelled Pro" loading="lazy" data-cap="Step 3 · Limits show up where the value is: 1440p and 4K export.">
+        <img src="assets/afterimage/04-unlock.jpg" alt="Unlock Afterimage Pro sheet: 'That was a 20 second preview of Relic', a list of Pro features, a Buy Pro ₹999 once button and a licence key field" loading="lazy" data-cap="Step 4 · The ask names what you just saw, lists what Pro adds, one price.">
+        <span class="badge" id="stageBadge">Upgrade flow · 1 / 4</span>
+      </div>
+      <div class="steps" role="tablist" aria-label="Upgrade flow steps">
+        <button class="step on" role="tab" aria-selected="true"><span class="bar"><i></i></span><span class="sn">01 — Discover</span><span class="st">Pro is visible, not hidden</span><span class="sd">Pro scenes sit in the same browser with a badge. Everyone can see what exists.</span></button>
+        <button class="step" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="sn">02 — Try</span><span class="st">A 20-second taste</span><span class="sd">Picking a Pro scene starts a real preview on your music, with a countdown and an Unlock button.</span></button>
+        <button class="step" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="sn">03 — Want more</span><span class="st">Gates where value is</span><span class="sd">1440p and 4K export are labelled <em>· Pro</em> inside the export sheet. 1080p stays free.</span></button>
+        <button class="step" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="sn">04 — Unlock</span><span class="st">A specific ask</span><span class="sd">"That was a 20 second preview of Relic." Five benefits, one price, ₹999 once, and a key field.</span></button>
+      </div>
+    </div>
+
+    <div class="flow rv">
+      <div>
+        <h4>Behind the button</h4>
+        <p>No accounts, no logins. The price lives on the server, and the browser only ever sees the public key id. The licence is checked offline by the app itself.</p>
+      </div>
+      <ol class="pipe">
+        <li><b>Email</b><span>Buyer enters it in the sheet; the key is tied to it.</span></li>
+        <li><b>Create order</b><span><code>/api/create-order</code> makes a Razorpay order, price set server-side.</span></li>
+        <li><b>Checkout</b><span>Razorpay modal opens in-app. UPI, cards, wallets.</span></li>
+        <li><b>Verify</b><span>HMAC-SHA256 signature checked on the server.</span></li>
+        <li><b>Licence</b><span>Signed <code>AFTR-…</code> Ed25519 key returned and stored. Pro unlocks at once.</span></li>
+      </ol>
+    </div>
+
+    <div class="stats rv">
+      <div><b>26</b><span>real-time GPU scenes: fluids, fractals, particles</span></div>
+      <div><b>4</b><span>platforms: web, macOS, Windows, Linux</span></div>
+      <div><b>₹999</b><span>one-time Pro licence, web + desktop</span></div>
+      <div><b>4K</b><span>offline full-song MP4 export via WebCodecs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 DMC ============ -->
+<section class="case" id="dmc" data-c="red">
+  <div class="wrap">
+    <div class="case-top rv">
+      <div>
+        <span class="kicker mono">02 — Design + front-end</span>
+        <h3>Devil May Cry <em>5</em></h3>
+      </div>
+      <div>
+        <p class="pitch">A cinematic fan microsite built to feel like the game's own menus: gothic type, red light, and an interaction in every section.</p>
+        <p>Ten sections, from a staged intro to a playable arcade mode. Every animation runs on transform, opacity or clip-path, and the sound is synthesized live with Web Audio, with no audio files.</p>
+      </div>
+    </div>
+    <dl class="meta rv">
+      <div><dt>Role</dt><dd>Concept, UI design, front-end</dd></div>
+      <div><dt>Stack</dt><dd>React 19, TypeScript (strict), Vite 8, Tailwind 4</dd></div>
+      <div><dt>Motion & sound</dt><dd>Framer Motion, Web Audio API</dd></div>
+      <div><dt>Links</dt><dd><a href="https://yuvi1-1.github.io/devilMayCry5/" target="_blank" rel="noopener">Visit the site ↗</a><br><a href="https://github.com/yuvi1-1/devilMayCry5" target="_blank" rel="noopener">Source on GitHub ↗</a></dd></div>
+    </dl>
+
+    <div class="bento">
+      <figure class="shot b1 rv"><div class="frame"><img src="assets/dmc/01-hero.jpg" alt="Hero: large DEVIL MAY CRY title over the hilt of a sword, with a red light sweep" loading="lazy"></div><figcaption><b>Hero</b>A staged reveal: loader, title, light sweep, then mouse parallax across three depths with drifting embers.</figcaption></figure>
+      <figure class="shot b2 rv"><div class="frame"><img src="assets/dmc/02-hunters.jpg" alt="The Hunters: six vertical character panels, with Dante's panel expanded" loading="lazy"></div><figcaption><b>The Hunters</b>Six expanding character panels that open into full-screen dossiers, keyboard navigable.</figcaption></figure>
+      <figure class="shot b3 rv"><div class="frame"><img src="assets/dmc/03-style-rank.jpg" alt="Style Rank meter at SSS with red light rays and Smokin' Sexy Style text" loading="lazy"></div><figcaption><b>Style Rank</b>Scroll drives a D → SSS meter. Screen shake, shockwave and light rays at the top.</figcaption></figure>
+      <figure class="shot b4 rv"><div class="frame"><img src="assets/dmc/04-bloody-palace.jpg" alt="Bloody Palace section: How far can you climb? with a floor counter and character select" loading="lazy"></div><figcaption><b>Bloody Palace</b>A playable arcade mini-game: strike to clear floors before the clock runs out. Your best floor is saved.</figcaption></figure>
+    </div>
+    <div class="notes rv">
+      <div class="note"><b>Built for feel</b><p>Custom cursor with contextual labels, a hidden sword-slash Easter egg, grain, scanlines and a scroll HUD.</p></div>
+      <div class="note"><b>Built for speed</b><p>Only GPU-friendly properties are animated, fonts are self-hosted, and there are no runtime dependencies beyond React, Motion and icons.</p></div>
+      <div class="note"><b>Built for everyone</b><p>Keyboard navigation through dossiers and gallery, swipe on mobile, and sound off by default.</p></div>
+    </div>
+    <p class="fineprint">Fan project, non-commercial. Not affiliated with or endorsed by CAPCOM. Devil May Cry names, characters and artwork © CAPCOM.</p>
+  </div>
+</section>
+
+<!-- ============ 03 VJ ============ -->
+<section class="case" id="vj" data-c="violet">
+  <div class="wrap">
+    <div class="case-top rv">
+      <div>
+        <span class="kicker mono">03 — VJ · projection mapping</span>
+        <h3>Echoes in <em>Light</em></h3>
+      </div>
+      <div>
+        <p class="pitch">Live, audio-reactive visuals for clubs and events, built in TouchDesigner and projected onto real rooms.</p>
+        <p>I make the reels, run the rig, and find the gigs myself by cold-pitching venues over DM. The rig is open source, and the reels grow the audience on Instagram.</p>
+      </div>
+    </div>
+    <dl class="meta rv">
+      <div><dt>Role</dt><dd>Visual artist, operator, outreach</dd></div>
+      <div><dt>Tools</dt><dd>TouchDesigner, GLSL, projection mapping</dd></div>
+      <div><dt>Since</dt><dd>2026, ongoing</dd></div>
+      <div><dt>Links</dt><dd><a href="https://www.instagram.com/echoes_in_light11/" target="_blank" rel="noopener">@echoes_in_light11 ↗</a><br><a href="https://yuvi1-1.github.io/echoes_in_light/" target="_blank" rel="noopener">Showreel site ↗</a></dd></div>
+    </dl>
+
+    <div class="reels">
+      <figure class="reel rv"><div class="phone"><video muted loop playsinline preload="none" poster="assets/vj/01-projection.jpg" src="assets/vj/01-projection.mp4" aria-label="Glowing ring visual projected onto a bedroom wall around an air conditioner"></video><button class="play" aria-label="Play or pause"><span><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></span></button></div><figcaption><b>On a real wall</b>Mapped around whatever the room has, including the AC unit.</figcaption></figure>
+      <figure class="reel rv"><div class="phone"><video muted loop playsinline preload="none" poster="assets/vj/02-wireframe.jpg" src="assets/vj/02-wireframe.mp4" aria-label="Wireframe sphere pulsing among magenta glitch blobs"></video><button class="play" aria-label="Play or pause"><span><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></span></button></div><figcaption><b>Cut to the drop</b>Wireframe geometry and RGB glitch, keyed to the kick.</figcaption></figure>
+      <figure class="reel rv"><div class="phone"><video muted loop playsinline preload="none" poster="assets/vj/03-singularity.jpg" src="assets/vj/03-singularity.mp4" aria-label="Golden glass blob surrounded by flying red shards"></video><button class="play" aria-label="Play or pause"><span><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></span></button></div><figcaption><b>SINGULARITY</b>Glass and shards, a 9:16 drop made for Reels.</figcaption></figure>
+      <figure class="reel rv"><div class="phone"><video muted loop playsinline preload="none" poster="assets/vj/04-fractal.jpg" src="assets/vj/04-fractal.mp4" aria-label="Flight through a purple and teal fractal landscape"></video><button class="play" aria-label="Play or pause"><span><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></span></button></div><figcaption><b>Fractal flythrough</b>Feedback and colour cycling over a raymarched surface.</figcaption></figure>
+    </div>
+
+    <div class="rig">
+      <figure class="shot rv"><div class="frame"><img src="assets/vj/rig-touchdesigner.jpg" alt="A TouchDesigner node network on a laptop screen in a dark room" loading="lazy"></div><figcaption><b>The rig</b>The TouchDesigner network behind the reels.</figcaption></figure>
+      <div class="rv">
+        <h4 class="sub-h">Selling the visuals</h4>
+        <p class="muted" style="margin:0">The art is half the job. The other half is getting booked.</p>
+        <ul>
+          <li><span><b>Cold outreach.</b> Direct messages to clubs and venues, pitching visuals for their events.</span></li>
+          <li><span><b>Audience first.</b> Reels on Instagram double as the portfolio venues check.</span></li>
+          <li><span><b>Open rig.</b> The setup is published on GitHub, so anyone can see how it works.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALSO ============ -->
+<section id="also">
+  <div class="wrap">
+    <div class="sec-head"><h2>Also built</h2><span class="mono muted">Business · AI · Cloud · Data</span></div>
+    <div class="also">
+      <div class="card wide rv">
+        <div class="top"><span class="mono" style="color:var(--amber)">Founder · Oct 2026 – now</span><span class="chip">Freelance</span></div>
+        <h4>App Rescue Service</h4>
+        <p>I fix broken apps built with AI tools (Lovable, Bolt, Cursor, v0) for non-technical founders and indie makers. I found the segment and the problem myself, then packaged it so buyers can choose without a technical call.</p>
+        <div class="price"><span>$49 Quick Fix · 48 h</span><span>$149 Production-Ready</span></div>
+        <div class="chips"><span class="chip">Razorpay links</span><span class="chip">Fiverr gig</span><span class="chip">LinkedIn</span></div>
+      </div>
+      <a class="card wide rv" href="https://github.com/yuvi1-1/documind-ai" target="_blank" rel="noopener">
+        <div class="top"><span class="mono muted">Generative AI · 2026</span><span class="muted">↗</span></div>
+        <h4>DocuMind AI</h4>
+        <p>An assistant that answers questions from your documents and cites the exact sources it used, so answers can be checked.</p>
+        <div class="chips"><span class="chip">RAG</span><span class="chip">Llama 3.2</span><span class="chip">FAISS</span><span class="chip">FastAPI</span><span class="chip">React</span></div>
+      </a>
+      <a class="card rv" href="https://github.com/yuvi1-1/cloud-devops-platform" target="_blank" rel="noopener">
+        <div class="top"><span class="mono muted">Cloud · 2026</span><span class="muted">↗</span></div>
+        <h4>Cloud DevOps Platform</h4>
+        <p>Measures how fast and reliably a team ships software, using DORA metrics.</p>
+        <div class="chips"><span class="chip">AWS EKS</span><span class="chip">Terraform</span><span class="chip">Argo CD</span><span class="chip">GH Actions</span></div>
+      </a>
+      <div class="card rv">
+        <div class="top"><span class="mono muted">Team of 4</span></div>
+        <h4>Real-Time UPI Monitoring</h4>
+        <p>A live fraud-flagging pipeline and dashboard over streaming UPI transactions.</p>
+        <div class="chips"><span class="chip">Kafka</span><span class="chip">Spark Streaming</span><span class="chip">HDFS</span><span class="chip">HBase</span></div>
+      </div>
+      <div class="card rv">
+        <div class="top"><span class="mono muted">Computer vision</span></div>
+        <h4>Sign Language Interpreter</h4>
+        <p>Turns sign-language gestures into text and speech in real time, with up to 97% accuracy.</p>
+        <div class="chips"><span class="chip">CNN</span><span class="chip">MediaPipe</span><span class="chip">OpenCV</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About</h2><span class="mono muted">New Delhi, India</span></div>
+    <div class="about">
+      <div class="rv">
+        <p class="big">I'm a final-year Computer Science student at NIT Delhi who likes the whole arc of a product: <em>building it,</em> pricing it, and explaining it in plain language to the person who'll pay for it.</p>
+        <p class="muted">That might mean writing a GLSL shader at 2 a.m., wiring a Razorpay webhook, or cold-pitching a club over DM. I'm looking for roles where engineering and customers meet: product engineering, solutions, developer relations, or a startup that needs someone who ships.</p>
+        <p class="muted">Off the clock: guitar (jamming and covers) and live visuals.</p>
+      </div>
+      <div class="rv">
+        <ol class="tl">
+          <li><span class="when">2026 – now</span><div><b>Founder, App Rescue Service</b><span>Freelance · Fiverr + direct</span></div></li>
+          <li><span class="when">2026</span><div><b>Product owner, Afterimage</b><span>Visualizer with a paid Pro licence</span></div></li>
+          <li><span class="when">2026 – now</span><div><b>VJ, Echoes in Light</b><span>Live visuals and projection mapping</span></div></li>
+          <li><span class="when">2023 – 2027</span><div><b>B.Tech, Computer Science</b><span>National Institute of Technology Delhi</span></div></li>
+        </ol>
+        <dl class="skills">
+          <div><dt>Build</dt><dd><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">SQL</span><span class="chip">WebGL / GLSL</span></dd></div>
+          <div><dt>Cloud & AI</dt><dd><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">RAG</span><span class="chip">ML</span></dd></div>
+          <div><dt>Sell</dt><dd><span class="chip">Cold outreach</span><span class="chip">Pricing</span><span class="chip">Razorpay</span><span class="chip">Fiverr</span><span class="chip">Client comms</span></dd></div>
+          <div><dt>Certs</dt><dd><span class="chip">AWS SA – Associate course</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="mono muted">Contact</span>
+    <h2 class="rv">Let's build<br>something <em>people buy.</em></h2>
+    <a class="mail" href="mailto:yuvipegu11@gmail.com">yuvipegu11@gmail.com
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+    <div class="socials">
+      <a class="btn primary" href="https://linkedin.com/in/yuvraj-pegu-292079323" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/yuvi1-1" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.instagram.com/echoes_in_light11/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Yuvraj Pegu</span><span>Hand-built. No framework, one file.</span></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img id="lbImg" alt="">
+  <p class="cap" id="lbCap"></p>
+  <button class="x" id="lbX" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+  <button class="pv" id="lbP" aria-label="Previous image"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button class="nx" id="lbN" aria-label="Next image"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav state */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* ---------- hero shader: slow amber ink with a cursor afterimage ---------- */
+  const cv = document.getElementById('gl');
+  const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  if (!gl) { document.querySelector('.hero').classList.add('hero-fallback'); }
+  else {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform vec2 m2;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,-.6,.6,.8);for(int i=0;i<5;i++){v+=a*n(p);p=R*p*2.02;a*=.5;}return v;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/r; vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
+  float T=t*.035;
+  vec2 q=vec2(fbm(p*1.4+T),fbm(p*1.4-T+3.1));
+  vec2 mm=(m-.5*r)/r.y, mm2=(m2-.5*r)/r.y;
+  float d=length(p-mm), d2=length(p-mm2);
+  q+= .22*exp(-d*3.2)*vec2(cos(T*9.),sin(T*9.));
+  float f=fbm(p*1.6+2.2*q+vec2(T*1.6,-T));
+  vec3 bg=vec3(.039,.035,.031);
+  vec3 amber=vec3(.95,.66,.22), violet=vec3(.42,.30,.75), ember=vec3(.85,.25,.12);
+  vec3 c=mix(bg,violet*.6,smoothstep(.3,.8,q.y)*.7);
+  c=mix(c,amber,smoothstep(.42,.86,f));
+  c=mix(c,ember,smoothstep(.55,.9,f*q.x)*.45);
+  c+=amber*.18*exp(-d2*4.)+amber*.12*exp(-d*6.);
+  float vg=smoothstep(1.15,.15,length((uv-vec2(.7,.6))*vec2(1.,1.35)));
+  c=mix(bg,c,.12+.88*vg);
+  gl_FragColor=vec4(c,1.);
+}`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { document.querySelector('.hero').classList.add('hero-fallback'); }
+    else {
+      gl.useProgram(pr);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm'), uM2 = gl.getUniformLocation(pr, 'm2');
+      let W = 0, H = 0, scale = 1;
+      const size = () => { const dpr = Math.min(devicePixelRatio || 1, 1.5) * scale; W = Math.max(1, Math.round(cv.clientWidth * dpr)); H = Math.max(1, Math.round(cv.clientHeight * dpr)); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); };
+      size(); addEventListener('resize', size);
+      const target = { x: .7, y: .6 }, mouse = { x: .7, y: .6 }, trail = { x: .7, y: .6 };
+      addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); target.x = (e.clientX - r.left) / r.width; target.y = 1 - (e.clientY - r.top) / r.height; }, { passive: true });
+      let visible = true, raf = 0, t0 = performance.now(), last = t0, slow = 0;
+      const draw = (now) => {
+        const t = reduce ? 40 : (now - t0) / 1000;
+        mouse.x += (target.x - mouse.x) * .08; mouse.y += (target.y - mouse.y) * .08;
+        trail.x += (mouse.x - trail.x) * .025; trail.y += (mouse.y - trail.y) * .025;
+        gl.uniform2f(uR, W, H); gl.uniform1f(uT, t);
+        gl.uniform2f(uM, mouse.x * W, mouse.y * H); gl.uniform2f(uM2, trail.x * W, trail.y * H);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      const loop = (now) => {
+        const dt = now - last; last = now;
+        if (dt > 40 && scale > .5) { if (++slow > 20) { scale = Math.max(.5, scale - .15); size(); slow = 0; } } else slow = Math.max(0, slow - 1);
+        draw(now); if (visible && !document.hidden) raf = requestAnimationFrame(loop);
+      };
+      if (reduce) draw(performance.now());
+      else {
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } if (!visible) { cancelAnimationFrame(raf); raf = 0; } }).observe(cv);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop); } });
+      }
+    }
+  }
+
+  /* ---------- Afterimage stepper ---------- */
+  const imgs = [...document.querySelectorAll('#stage img')];
+  const steps = [...document.querySelectorAll('.step')];
+  const badge = document.getElementById('stageBadge');
+  const DUR = 6000; let cur = 0, timer = 0, auto = !reduce, inView = false;
+  document.getElementById('stepper').style.setProperty('--dur', DUR + 'ms');
+  const show = (i) => {
+    cur = (i + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle('on', k === cur));
+    steps.forEach((s, k) => { s.classList.toggle('on', k === cur); s.setAttribute('aria-selected', k === cur); s.classList.remove('playing'); });
+    badge.textContent = `Upgrade flow · ${cur + 1} / ${imgs.length}`;
+    clearTimeout(timer);
+    if (auto && inView) { void steps[cur].offsetWidth; steps[cur].classList.add('playing'); timer = setTimeout(() => show(cur + 1), DUR); }
+  };
+  steps.forEach((s, i) => s.addEventListener('click', () => { auto = false; show(i); }));
+  document.querySelector('.steps').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { auto = false; show(cur + (e.key === 'ArrowRight' ? 1 : -1)); steps[cur].focus(); } });
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && auto) show(cur); else clearTimeout(timer); }, { threshold: .45 }).observe(document.getElementById('stage'));
+  imgs.forEach(im => im.decode && im.decode().catch(() => {}));
+
+  /* ---------- VJ reels: play in view ---------- */
+  const reels = [...document.querySelectorAll('.reel')];
+  reels.forEach(r => {
+    const v = r.querySelector('video');
+    const set = () => r.classList.toggle('is-playing', !v.paused);
+    v.addEventListener('play', set); v.addEventListener('pause', set);
+    r.querySelector('.play').addEventListener('click', () => { r.dataset.user = '1'; v.paused ? v.play().catch(() => {}) : v.pause(); });
+  });
+  if (!reduce) {
+    const vio = new IntersectionObserver((es) => es.forEach(e => {
+      const r = e.target, v = r.querySelector('video');
+      if (r.dataset.user === '1') return;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: .35 });
+    reels.forEach(r => vio.observe(r));
+  }
+
+  /* ---------- lightbox ---------- */
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  let group = [], gi = 0, opener = null;
+  const capOf = (im) => im.dataset.cap || (im.closest('figure')?.querySelector('figcaption')?.textContent.trim()) || im.alt;
+  const openAt = (i) => { gi = (i + group.length) % group.length; const im = group[gi]; lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; lbCap.textContent = capOf(im); };
+  const open = (im) => {
+    const scope = im.closest('.stage, .bento, .rig');
+    group = scope ? [...scope.querySelectorAll('img')] : [im];
+    opener = document.activeElement; openAt(group.indexOf(im));
+    lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbX').focus();
+    const many = group.length > 1; document.getElementById('lbP').hidden = !many; document.getElementById('lbN').hidden = !many;
+  };
+  const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; opener && opener.focus && opener.focus(); };
+  document.querySelectorAll('#stage img, .bento img, .rig .shot img').forEach(im => {
+    const host = im.closest('figure') || im;
+    host.addEventListener('click', () => open(im.closest('#stage') ? imgs[cur] : im));
+  });
+  document.getElementById('lbX').onclick = close;
+  document.getElementById('lbP').onclick = () => openAt(gi - 1);
+  document.getElementById('lbN').onclick = () => openAt(gi + 1);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  addEventListener('keydown', (e) => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') openAt(gi + 1); if (e.key === 'ArrowLeft') openAt(gi - 1); });
+})();
+</script>
+</body>
+</html>
