@@ -136,9 +136,20 @@
           <p>The old fix is marked as out of date, because connections now go through a new service, pgbouncer. It checks, and makes the change there.</p>
         </li>
       </ol>
-      <div class="scroll" tabindex="0" role="region" aria-label="Memory benchmark">
+      <div class="scroll" tabindex="0" role="region" aria-label="Claude with and without memory">
       <table>
-        <caption>20,000 simulated incidents</caption>
+        <caption>12 incidents with Claude</caption>
+        <thead><tr><th scope="col">Average steps to fix</th><th scope="col">No memory</th><th scope="col">With memory</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A fault it has seen</th><td>13.7</td><td>9.2</td></tr>
+          <tr><th scope="row">A new fault</th><td>16.3</td><td>14.8</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Claude solved all 12 both ways, with no wrong actions, and memory was never slower. This is one run, so the size of the gap is a first estimate.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Memory benchmark with fixed rules">
+      <table>
+        <caption>20,000 incidents with fixed rules instead of Claude</caption>
         <thead><tr><th scope="col">On average</th><th scope="col">No memory</th><th scope="col">Trusts memory</th><th scope="col">Checks memory</th></tr></thead>
         <tbody>
           <tr><th scope="row">Steps to fix a fault it has seen</th><td>6.0</td><td>5.6</td><td>3.8</td></tr>
@@ -148,7 +159,7 @@
         </tbody>
       </table>
       </div>
-      <p class="note">Fixed rules stood in for Claude in both of these, so they measure the memory and not the model. Memory costs about one extra step on a fault it has never seen.</p>
+      <p class="note">The rules measure the memory alone, on far more incidents than I could run with Claude. They also worked the three days at the top.</p>
     </div>
   </article>
 
