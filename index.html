@@ -102,6 +102,56 @@
     </div>
   </article>
 
+  <article class="job" id="nightshift">
+    <div class="say">
+      <h3>Nightshift</h3>
+      <p class="lead">An on-call agent that remembers, but checks its memory before it acts.</p>
+      <p>When an alert fires, Claude investigates with tools, fixes the cause and saves what it learned for next time. A memory can be out of date, or about a different fault that looks the same. So the agent can’t act on one alone: every action needs evidence from the current incident.</p>
+      <p>It also has to survive its own crashes. I stopped it at each of the 127 points where a test run saves or acts, then started it again. It never lost anything or repeated an action. The online shop it looks after is simulated.</p>
+      <p class="made">Python, Claude API, SQLite, MCP</p>
+      <p class="links"><a href="https://github.com/yuvi1-1/nightshift">Code</a> <a href="https://github.com/yuvi1-1/nightshift/blob/main/docs/RESULTS.md">Benchmark results</a></p>
+    </div>
+    <div class="show">
+      <p class="cap">One fault on three different days. Each box is one step.</p>
+      <ol class="nights">
+        <li>
+          <h4>First time</h4>
+          <ol class="steps">
+            <li>checkout</li><li>cart</li><li>pricing</li><li>payments</li><li class="hit">inventory</li><li>its settings</li><li class="fix">fixed</li>
+          </ol>
+          <p>It reads the logs of five services to find the one that ran out of database connections.</p>
+        </li>
+        <li>
+          <h4>Same fault, different alert</h4>
+          <ol class="steps">
+            <li class="hit">inventory</li><li>its settings</li><li class="fix">fixed</li>
+          </ol>
+          <p>It remembers inventory, and looks there first.</p>
+        </li>
+        <li>
+          <h4>After a rebuild</h4>
+          <ol class="steps">
+            <li class="hit">inventory</li><li>its settings</li><li>pgbouncer</li><li class="fix">fixed</li>
+          </ol>
+          <p>The old fix is marked as out of date, because connections now go through a new service, pgbouncer. It checks, and makes the change there.</p>
+        </li>
+      </ol>
+      <div class="scroll" tabindex="0" role="region" aria-label="Memory benchmark">
+      <table>
+        <caption>20,000 simulated incidents</caption>
+        <thead><tr><th scope="col">On average</th><th scope="col">No memory</th><th scope="col">Trusts memory</th><th scope="col">Checks memory</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Steps to fix a fault it has seen</th><td>6.0</td><td>5.6</td><td>3.8</td></tr>
+          <tr><th scope="row">Wrong actions per 100 of those</th><td>0</td><td>131</td><td>0</td></tr>
+          <tr><th scope="row">Steps when the old fix no longer works</th><td>6.7</td><td>15.6</td><td>6.4</td></tr>
+          <tr><th scope="row">Steps to fix a new fault</th><td>6.0</td><td>10.7</td><td>7.0</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Fixed rules stood in for Claude in both of these, so they measure the memory and not the model. Memory costs about one extra step on a fault it has never seen.</p>
+    </div>
+  </article>
+
   <article class="job" id="testpilot">
     <div class="say">
       <h3>TestPilot</h3>
@@ -231,10 +281,10 @@
     <table class="used">
       <caption>What I have used, and where</caption>
       <tbody>
-        <tr><th scope="row">Python</th><td>TestPilot, Ticketsmith, DocuMind AI, British Auction RFQ, UPI monitoring</td></tr>
+        <tr><th scope="row">Python</th><td>Nightshift, TestPilot, Ticketsmith, DocuMind AI, British Auction RFQ, UPI monitoring</td></tr>
         <tr><th scope="row">AWS, Terraform, Argo CD</th><td>Cloud DevOps Platform</td></tr>
         <tr><th scope="row">Docker, Kubernetes</th><td>Cloud DevOps Platform, raftkv</td></tr>
-        <tr><th scope="row">Claude API, agents</th><td>TestPilot, Ticketsmith</td></tr>
+        <tr><th scope="row">Claude API, agents</th><td>Nightshift, TestPilot, Ticketsmith</td></tr>
         <tr><th scope="row">RAG, embeddings, FAISS</th><td>DocuMind AI</td></tr>
         <tr><th scope="row">Kafka, Spark, HBase</th><td>UPI monitoring</td></tr>
         <tr><th scope="row">PostgreSQL, Redis</th><td>British Auction RFQ, Cloud DevOps Platform</td></tr>
