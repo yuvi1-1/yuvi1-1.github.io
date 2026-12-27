@@ -97,7 +97,7 @@ tbody td:last-child{font-weight:640}
 .nights h4{margin:0 0 8px;font-weight:600;font-size:20px;line-height:1.3}
 .nights p{margin-top:8px;font-size:17px;line-height:1.4;max-width:40em}
 .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.steps li{display:grid;place-items:center;min-height:52px;padding:7px 4px 5px;background:var(--none);font-size:16px;line-height:1.1;text-align:center}
+.steps li{display:grid;place-items:center;min-height:52px;padding:7px 2px 5px;background:var(--none);font-size:clamp(14px,1.25vw,16px);font-stretch:88%;line-height:1.1;text-align:center}
 .steps .hit{background:var(--ink);color:#fff;font-weight:560}
 .steps .fix{background:var(--term);font-weight:640}
 
@@ -184,7 +184,7 @@ footer{background:var(--term);padding-block:clamp(64px,9vw,120px) 48px;transitio
   .more ul{grid-template-columns:minmax(0,1fr);gap:36px}
   th,td{padding-left:10px}
   .steps{display:flex;flex-wrap:wrap}
-  .steps li{min-height:42px;padding-inline:11px}
+  .steps li{min-height:42px;padding-inline:11px;font-size:16px}
   .audit{font-size:13px;--indent:.45ch}
   .row{grid-template-columns:22px minmax(0,1fr) auto;gap:0 8px}
   .marks{flex-wrap:wrap;max-width:84px;justify-content:flex-end}
